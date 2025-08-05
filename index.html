@@ -1,0 +1,36 @@
+// Contract address functionality
+const contractBtn = document.getElementById('contractBtn');
+const addressBox = document.getElementById('addressBox');
+const copyNotification = document.getElementById('copyNotification');
+
+contractBtn.addEventListener('click', function () {
+  document.getElementById('tokenomics').scrollIntoView({ behavior: 'smooth' });
+});
+
+addressBox.addEventListener('click', function () {
+  const textarea = document.createElement('textarea');
+  textarea.value = addressBox.childNodes[0].nodeValue.trim(); // safer than textContent
+  document.body.appendChild(textarea);
+  textarea.select();
+  document.execCommand('copy');
+  document.body.removeChild(textarea);
+
+  copyNotification.classList.add('show');
+  setTimeout(() => {
+    copyNotification.classList.remove('show');
+  }, 2000);
+});
+
+// Animate buttons on hover
+const buttons = document.querySelectorAll('.btn');
+buttons.forEach(button => {
+  button.addEventListener('mouseenter', function () {
+    this.style.transform = 'translateY(-5px)';
+    this.style.boxShadow = '0 8px 20px rgba(0, 0, 0, 0.3)';
+  });
+
+  button.addEventListener('mouseleave', function () {
+    this.style.transform = 'translateY(0)';
+    this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+  });
+});
